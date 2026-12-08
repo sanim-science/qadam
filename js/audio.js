@@ -83,3 +83,31 @@ export async function startRecording() {
     })
   };
 }
+
+// Один микрофон на всю сессию «записать подряд»: каждая фраза — отдельная запись,
+// но без повторного запроса микрофона и без паузы между фразами.
+export async function openMic() {
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+  const types = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg'];
+  const mimeType = types.find(t => window.MediaRecorder?.isTypeSupported?.(t)) || '';
+  return {
+    record() {
+      const rec = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
+      const chunks = [];
+      const startedAt = Date.now();
+      rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+      rec.start();
+      let done = null;
+      return {
+        startedAt,
+        stop: () => (done ||= new Promise(resolve => {
+          const finish = () => resolve(new Blob(chunks, { type: rec.mimeType || mimeType || 'audio/webm' }));
+          if (rec.state === 'inactive') return finish();
+          rec.onstop = finish;
+          rec.stop();
+        }))
+      };
+    },
+    close() { stream.getTracks().forEach(tr => tr.stop()); }
+  };
+}
