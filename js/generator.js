@@ -21,13 +21,13 @@ function schoolSteps(variant, f) {
   const s = STEPS.school;
   const noisy = has(f.fears, 'noise') || has(f.fears, 'bell');
   if (variant === 'usual') {
-    const out = [s.entrance(), s.cloakroom(), s.meetTeacher(f.speech), s.desk(), s.bell()];
+    const out = [s.entrance(), s.cloakroom(), s.meetTeacher(f.speech), s.desk(), s.bell(noisy)];
     if (noisy) out.push(calmStep('corridor', 'start', f.calmer));
     out.push(s.toilet(f.speech), s.canteen(), s.schoolEnd());
     return out;
   }
   if (variant === 'calm') {
-    const out = [s.entrance(), s.meetTeacher(f.speech), s.bell(), calmStep('corridor', 'start', f.calmer), s.quietCorner(f.calmer), breatheStep('corridor', 'quiet'), s.desk(), s.schoolEnd()];
+    const out = [s.entrance(), s.meetTeacher(f.speech), s.bell(noisy), calmStep('corridor', 'start', f.calmer), s.quietCorner(f.calmer), breatheStep('corridor', 'quiet'), s.desk(), s.schoolEnd()];
     return out;
   }
   // oops

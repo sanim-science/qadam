@@ -74,7 +74,7 @@ export function mergeRewrite(template, rewrite) {
     if (!r) return step;
     const next = { ...step };
     const pick = (orig, cand) => (cand && typeof cand.kk === 'string' && typeof cand.ru === 'string' ? { ...orig, kk: cand.kk.trim(), ru: cand.ru.trim() } : orig);
-    next.text = pick(step.text, r.text);
+    next.text = step.lock ? step.text : pick(step.text, r.text); // вычитанный текст ИИ не меняет
     if (step.say) next.say = pick(step.say, r.say);
     if (step.choice) {
       const ro = new Map((r.choice?.options || []).map(o => [o.id, o]));

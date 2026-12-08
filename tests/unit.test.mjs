@@ -81,3 +81,20 @@ test('аватар начинает со входа сцены, а внутри 
   const desk = t.steps.findIndex(x => x.at === 'desk');
   assert.equal(startSpot(t.steps, desk), 'teacher');
 });
+
+test('вычитанный текст (lock) ИИ не переписывает, а «маған қиын» — только если ребёнку трудно со звонком', async () => {
+  const { buildTemplate } = await import('../js/generator.js');
+  const { mergeRewrite, validateStory } = await import('../js/validate.js');
+  const { demoProfile, emptyProfile } = await import('../js/state.js');
+  const hard = buildTemplate('school', 'usual', demoProfile());
+  const bell = hard.steps.find(s => s.tags?.includes('bell'));
+  assert.ok(bell.lock);
+  assert.match(bell.text.kk, /Маған қиын/);
+  const easy = buildTemplate('school', 'usual', { ...emptyProfile(), name: 'А', fears: [] });
+  assert.doesNotMatch(easy.steps.find(s => s.tags?.includes('bell')).text.kk, /Маған қиын/);
+  assert.deepEqual(validateStory(hard, { template: true }), []);
+  const rewrite = { id: hard.id, steps: hard.steps.map(s => ({ id: s.id, text: { kk: s.text.kk + ' Иә.', ru: s.text.ru + ' Да.' } })) };
+  const merged = mergeRewrite(hard, rewrite);
+  assert.equal(merged.story.steps.find(s => s.id === bell.id).text.kk, bell.text.kk);
+  assert.notEqual(merged.story.steps[0].text.kk, hard.steps[0].text.kk);
+});
