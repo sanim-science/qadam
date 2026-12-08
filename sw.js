@@ -1,5 +1,5 @@
 // Офлайн-кэш оболочки приложения. ИИ-функцию не кэшируем.
-const CACHE = 'qadam-v6';
+const CACHE = 'qadam-v7';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
   'js/app.js', 'js/ai.js', 'js/audio.js', 'js/avatar.js', 'js/db.js', 'js/generator.js', 'js/i18n.js',

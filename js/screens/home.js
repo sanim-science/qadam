@@ -4,7 +4,7 @@ import { SCENES, SITUATIONS, icon, sceneBackground, sceneFront } from '../scenes
 import { childSVG, adultSVG, avatarPreview, DEFAULT_AVATAR } from '../avatar.js';
 import { state, getStories, getFeedback, saveProfile, demoProfile } from '../state.js';
 import { esc, fmtDate, toast } from '../ui.js';
-import { topbar, bindTopbar, go } from './common.js';
+import { topbar, bindTopbar, go, APP_VERSION } from './common.js';
 
 const THUMB_SCENE = { school: 'school_entrance', doctor: 'clinic_reception' };
 
@@ -52,6 +52,8 @@ export async function render(root, ctx) {
         <button class="btn ghost wide" id="demo">${icon('sparkle', 18)} ${t('pf_demo')}</button>
         <p class="fine">${t('home_demo_hint')}</p>
         <p class="privacy">${icon('leaf', 18)}<span>${t('privacy_note')}</span></p>
+      <p class="version">Qadam ${APP_VERSION}</p>
+        <p class="version">Qadam ${APP_VERSION}</p>
       </main>`;
     bindTopbar(root, ctx.rerender);
     root.querySelector('#demo').addEventListener('click', async () => {
@@ -104,6 +106,7 @@ export async function render(root, ctx) {
       </section>
 
       <p class="privacy">${icon('leaf', 18)}<span>${t('privacy_note')}</span></p>
+      <p class="version">Qadam ${APP_VERSION}</p>
     </main>`;
   bindTopbar(root, ctx.rerender);
 }
