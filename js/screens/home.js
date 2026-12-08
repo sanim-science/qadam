@@ -97,6 +97,7 @@ export async function render(root, ctx) {
           <li>
             <span class="fb-chip ${esc(f.result)}">${t('fb_' + f.result)}</span>
             <span class="fb-what">${esc(tr(SITUATIONS[f.situation]?.title))}</span>
+            ${f.anxiety && f.before ? `<span class="fb-chip change">${t('fb_change', { a: f.before, b: f.anxiety })}</span>` : f.anxiety ? `<span class="fb-chip change">${f.anxiety}/5</span>` : ''}
             <span class="fb-date">${esc(fmtDate(f.at, lang))}</span>
             ${f.note ? `<p class="fb-note">${esc(f.note)}</p>` : ''}
           </li>`).join('')}</ul>` : `<p class="muted">${t('home_feedback_empty')}</p>`}

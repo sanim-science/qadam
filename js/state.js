@@ -55,7 +55,28 @@ export async function addFeedback(item) {
   await idbSet('feedback', list.slice(0, 50));
 }
 
+// Просмотры: сколько раз историю досмотрели до конца, в каком режиме и когда последний раз.
+export const getViews = () => idbGet('views').then(x => x || {});
+export async function addView(storyId, mode) {
+  const all = await getViews();
+  const v = all[storyId] || { watch: 0, play: 0, last: 0 };
+  v[mode === 'play' ? 'play' : 'watch'] += 1;
+  v.last = Date.now();
+  all[storyId] = v;
+  await idbSet('views', all);
+}
+
+// Тревога перед событием: родитель отмечает 1–5, сколько угодно раз до события.
+export const getAnxiety = () => idbGet('anxiety').then(x => x || []);
+export async function addAnxiety(situation, value) {
+  const list = await getAnxiety();
+  list.push({ situation, value, at: Date.now() });
+  await idbSet('anxiety', list.slice(-200));
+}
+
 export async function wipeAll(sceneIds, voiceKeys = []) {
+  await idbDel('views');
+  await idbDel('anxiety');
   await idbDel('profile');
   await idbDel('stories:school');
   await idbDel('stories:doctor');

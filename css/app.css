@@ -409,3 +409,16 @@ body.playing { background: #E4ECE8; }
   .pr-actions { grid-template-columns: 1fr 1fr; }
   .pr-actions .btn.big { grid-column: 1 / -1; grid-row: 1; }
 }
+
+/* Шкала тревоги и результат */
+.scale { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 6px; }
+.scale-btn { min-height: 48px; border-radius: 14px; border: 2px solid var(--line); background: var(--paper); font-weight: 800; font-size: 18px; }
+.scale-btn.s1 { --tone: #CFE8DF; } .scale-btn.s2 { --tone: #E2EDD3; } .scale-btn.s3 { --tone: #FBEFCF; } .scale-btn.s4 { --tone: #F9DEC9; } .scale-btn.s5 { --tone: #F6D0C6; }
+.scale-btn { background: var(--tone); border-color: transparent; }
+.scale-btn[aria-pressed="true"] { border-color: var(--ink); box-shadow: 0 0 0 2px var(--paper) inset; }
+.scale-ends { display: flex; justify-content: space-between; margin-top: 6px; font-size: 13px; color: var(--ink-2); }
+.anxiety .muted.small:last-child:empty { display: none; }
+.result h2 { display: flex; align-items: center; gap: 8px; }
+.result h2 svg { color: var(--sun); }
+.result-list { margin: 4px 0 14px; padding-left: 20px; display: grid; gap: 6px; font-size: 16px; }
+.fb-chip.change { background: var(--sun-soft); color: #7A5A10; }

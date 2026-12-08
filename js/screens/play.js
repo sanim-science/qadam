@@ -4,7 +4,7 @@ import { PHOTO_SCENES } from '../scenes.js';
 import { resolveStory } from '../generator.js';
 import { createPlayer } from '../player.js';
 import { warmVoices } from '../audio.js';
-import { state, getStories, getPhoto } from '../state.js';
+import { state, getStories, getPhoto, addView } from '../state.js';
 import { prefersReducedMotion } from '../ui.js';
 import { go } from './common.js';
 
@@ -31,7 +31,8 @@ export async function render(root, ctx) {
     mode: ctx.query.mode === 'play' ? 'play' : 'watch',
     calm: prefersReducedMotion(),
     lang: getLang(),
-    onExit: () => go(`#/stories/${situation}`)
+    onExit: () => go(`#/stories/${situation}`),
+    onFinish: mode => addView(story.id, mode)
   });
   return () => {
     stop();

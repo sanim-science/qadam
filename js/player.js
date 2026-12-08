@@ -25,7 +25,7 @@ function wrap(text, max = 22) {
   return lines.slice(0, 4);
 }
 
-export function createPlayer(root, { story, profile, photos = {}, mode = 'watch', calm = false, lang, onExit }) {
+export function createPlayer(root, { story, profile, photos = {}, mode = 'watch', calm = false, lang, onExit, onFinish }) {
   let index = 0;
   let alive = true;
   let busy = false;
@@ -326,6 +326,7 @@ export function createPlayer(root, { story, profile, photos = {}, mode = 'watch'
         </div>
       </div>`;
     ov.classList.remove('hidden');
+    try { onFinish?.(isWatch() ? 'watch' : 'play'); } catch { /* счётчик не должен ломать плеер */ }
     say({ key: null, text: `${t('pl_end_title', { name })} ${t('pl_end_text', { reward: tr(rw, lang) })}`, lang });
     ov.querySelector('#again').addEventListener('click', () => {
       stopAudio();
