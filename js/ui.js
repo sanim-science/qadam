@@ -55,10 +55,14 @@ export function resizeImage(file, maxSide = 900, quality = 0.82) {
   });
 }
 
+// Казахские месяцы пишем сами: браузеры часто показывают «М12 8» вместо «8 желтоқсан».
+const KK_MONTHS = ['қаңтар', 'ақпан', 'наурыз', 'сәуір', 'мамыр', 'маусым', 'шілде', 'тамыз', 'қыркүйек', 'қазан', 'қараша', 'желтоқсан'];
 export function fmtDate(ts, lang) {
+  const d = new Date(ts);
+  if (lang === 'kk') return `${d.getDate()} ${KK_MONTHS[d.getMonth()]}`;
   try {
-    return new Date(ts).toLocaleDateString(lang === 'kk' ? 'kk-KZ' : 'ru-RU', { day: 'numeric', month: 'long' });
+    return d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
   } catch {
-    return new Date(ts).toISOString().slice(0, 10);
+    return d.toISOString().slice(0, 10);
   }
 }

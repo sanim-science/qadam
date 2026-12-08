@@ -145,7 +145,7 @@ export async function render(root, ctx) {
         <button class="btn ghost wide" id="create">${icon('refresh', 18)} ${t('st_recreate')}</button>
 
         <section class="card anxiety">
-          <h2 class="h3">${t('an_title')}</h2>
+          <h2 class="h3">${t('an_title', { what: t('an_what_' + situation) })}</h2>
           <p class="muted small">${t('an_hint')}</p>
           ${scale('an-scale', null)}
           ${lastAnx ? `<p class="muted small" id="an-last">${t('an_last', { v: lastAnx.value, date: esc(fmtDate(lastAnx.at, lang)) })}</p>` : '<p class="muted small" id="an-last"></p>'}
@@ -154,7 +154,7 @@ export async function render(root, ctx) {
         <section class="card feedback">
           <h2 class="h3">${t('fb_title')}</h2>
           <div class="chips" id="fb-result">${['calm', 'hard', 'fail'].map(r => `<button type="button" class="chip fb-${r}" data-r="${r}" aria-pressed="false">${t('fb_' + r)}</button>`).join('')}</div>
-          <p class="label">${t('fb_anxiety')}</p>
+          <p class="label">${t('fb_anxiety', { where: t('fb_where_' + situation) })}</p>
           ${scale('fb-anx', null)}
           <label class="label" for="fb-note">${t('fb_note')}</label>
           <textarea class="input" id="fb-note" rows="2" maxlength="300"></textarea>
