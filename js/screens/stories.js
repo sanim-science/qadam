@@ -97,7 +97,8 @@ export async function render(root, ctx) {
               ${fb?.anxiety ? `<li>${t('sum_after', { v: fb.anxiety })}</li>` : ''}
               ${fb ? `<li>${t('sum_result', { r: t('fb_' + fb.result) })}</li>` : ''}
             </ul>
-            <button class="btn" id="copy-result">${icon('check', 18)} ${t('sum_copy')}</button>` : `<p class="muted small">${t('sum_empty')}</p>`}
+            <button class="btn" id="copy-result">${icon('next', 18)} ${t('sum_copy')}</button>
+            <p class="muted small">${t('sum_copy_hint')}</p>` : `<p class="muted small">${t('sum_empty')}</p>`}
         </section>`;
   };
   const profile = state.profile;
@@ -222,7 +223,12 @@ export async function render(root, ctx) {
       fb?.anxiety ? t('sum_after', { v: fb.anxiety }) : null,
       fb ? t('sum_result', { r: t('fb_' + fb.result) }) : null
     ].filter(Boolean);
-    toast((await copyText(parts.join(' · '))) ? t('sum_copied') : t('error_generic'));
+    const text = parts.join(' · ');
+    // На телефоне — системное меню «Поделиться» (WhatsApp, Telegram, почта), на компьютере — копия в буфер.
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+      try { await navigator.share({ text }); return; } catch (e) { if (e?.name === 'AbortError') return; }
+    }
+    toast((await copyText(text)) ? t('sum_copied') : t('error_generic'), 4000);
   });
   bindCopy();
 
