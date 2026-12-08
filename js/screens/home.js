@@ -52,7 +52,6 @@ export async function render(root, ctx) {
         <button class="btn ghost wide" id="demo">${icon('sparkle', 18)} ${t('pf_demo')}</button>
         <p class="fine">${t('home_demo_hint')}</p>
         <p class="privacy">${icon('leaf', 18)}<span>${t('privacy_note')}</span></p>
-      <p class="version">Qadam ${APP_VERSION}</p>
         <p class="version">Qadam ${APP_VERSION}</p>
       </main>`;
     bindTopbar(root, ctx.rerender);
