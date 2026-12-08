@@ -1,9 +1,9 @@
 // Экран плеера: загружает историю и фото мест, запускает плеер в режиме «смотреть» или «играть».
-import { getLang } from '../i18n.js';
+import { getLang, tr } from '../i18n.js';
 import { PHOTO_SCENES } from '../scenes.js';
 import { resolveStory } from '../generator.js';
 import { createPlayer } from '../player.js';
-import { warmVoices } from '../audio.js';
+import { warmVoices, prefetchVoice } from '../audio.js';
 import { state, getStories, getPhoto, addView } from '../state.js';
 import { prefersReducedMotion } from '../ui.js';
 import { go } from './common.js';
@@ -34,6 +34,10 @@ export async function render(root, ctx) {
     onExit: () => go(`#/stories/${situation}`),
     onFinish: mode => addView(story.id, mode)
   });
+  // Живой голос: озвучиваем фразы заранее, по порядку, пока идёт первый шаг.
+  const lang = getLang();
+  const texts = story.steps.flatMap(s => [tr(s.text, lang), s.say ? tr(s.say, lang) : '', s.choice ? tr(s.choice.q, lang) : '']);
+  prefetchVoice(texts, lang).catch(() => {});
   return () => {
     stop();
     document.body.classList.remove('playing');

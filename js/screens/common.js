@@ -65,4 +65,4 @@ export function allVoiceKeys(stories) {
 export const go = hash => { location.hash = hash; };
 
 // Номер версии внизу главной: по нему видно, дошло ли обновление до телефона.
-export const APP_VERSION = '0.9';
+export const APP_VERSION = '0.10';

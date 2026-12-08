@@ -82,6 +82,12 @@ export async function render(root, ctx) {
       </section>
 
       <section class="field-group">
+        <h2 class="h3">${t('pf_voice')}</h2>
+        <label class="check"><input type="checkbox" id="ai-voice" ${draft.aiVoice !== false ? 'checked' : ''}> <span>${t('pf_ai_voice')}</span></label>
+        <p class="muted small">${t('pf_ai_voice_hint')}</p>
+      </section>
+
+      <section class="field-group">
         <h2 class="h3">${t('pf_people')}</h2>
         <label class="label" for="teacher">${t('pf_teacher')}</label>
         <div class="row">
@@ -133,6 +139,7 @@ export async function render(root, ctx) {
     refreshAvatar();
   }));
   $('#glasses').addEventListener('change', e => { draft.avatar.glasses = e.target.checked; refreshAvatar(); });
+  $('#ai-voice').addEventListener('change', e => { draft.aiVoice = e.target.checked; });
   root.querySelectorAll('.hero-pick').forEach(b => b.addEventListener('click', () => {
     draft.avatar.preset = b.dataset.hero || null;
     root.querySelectorAll('.hero-pick').forEach(x => x.setAttribute('aria-pressed', String(x === b)));

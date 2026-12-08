@@ -11,7 +11,7 @@ The parent fills in a short profile: name, how the child speaks, what is hard fo
 The child watches a story like a video, or plays through it like a game. They tap the star and the hero walks there; then they choose an answer. There is no way to lose.
 
 - **Scenes** are drawn in SVG. The hero looks like the child, and photos of the real school or clinic can appear inside the scenes.
-- **Voice** is the mother's own recording. If none is recorded, the browser's speech synthesis is used.
+- **Voice** is the mother's own recording first. If a line has no recording, it is read by a natural ElevenLabs voice (Kazakh and Russian; each line is generated once and stored on the phone), and only after that by the browser's speech synthesis. The ElevenLabs voice can be turned off in the profile.
 - **AI** (Claude via the Anthropic API; Gemini as a backup option) rewrites the story text to fit the child's age, speech and difficulties. It only edits the text of steps that already exist; it cannot add new events. Every AI answer goes through a validator, so any promise like "it won't hurt", any shaming, any new placeholder or any length violation means the original text is kept. Without AI the app works fully on its own generator.
 - **Privacy:** the profile, photos and recordings stay on the device (IndexedDB). The child's name and photos are never sent to the AI; names are filled in locally.
 
@@ -48,6 +48,9 @@ The AI key is stored **only** in Netlify's environment variables. Don't put it i
    - `ANTHROPIC_API_KEY` = your key;
    - optionally, `ANTHROPIC_MODEL` (the default is `claude-sonnet-5-5`; if it is busy, `claude-haiku-5-5` is used).
    - If there is only `GEMINI_API_KEY` and no Claude key, the app uses Gemini.
+   - For a natural voice in Kazakh and Russian: `ELEVENLABS_API_KEY` (from elevenlabs.io → Developers → API keys).
+     You can also set a voice: `ELEVENLABS_VOICE_ID`, or separately `ELEVENLABS_VOICE_ID_KK` and `ELEVENLABS_VOICE_ID_RU`.
+     The model is set with `ELEVENLABS_MODEL` (the default is `eleven_v4_turbo`, which supports Kazakh).
 4. Run Deploys → Trigger deploy, so the variable takes effect.
 5. Check it: open `https://<your-site>.netlify.app/api/story`. It should show `{"ok":true,...}`.
 

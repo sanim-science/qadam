@@ -4,7 +4,7 @@ import { SITUATIONS, icon } from '../scenes.js';
 import { VARIANTS } from '../library.js';
 import { buildTemplates, features, resolveStory } from '../generator.js';
 import { aiAvailable, rewriteTemplate } from '../ai.js';
-import { canSynthesize, warmVoices } from '../audio.js';
+import { canSynthesize, warmVoices, aiVoiceAvailable } from '../audio.js';
 import { state, getStories, saveStories, getVoice, deleteVoice, addFeedback, getFeedback, getViews, getAnxiety, addAnxiety } from '../state.js';
 import { esc, toast, fmtDate } from '../ui.js';
 import { topbar, bindTopbar, miniPlan, storyLines, allVoiceKeys, go } from './common.js';
@@ -104,7 +104,7 @@ export async function render(root, ctx) {
   const profile = state.profile;
   const stale = list.length && list.some(x => (x.profileAt || 0) < (profile.updatedAt || 0));
   const anyVoice = voices.some(v => v.n > 0);
-  const noTts = !canSynthesize(lang);
+  const noTts = !canSynthesize(lang) && !(profile.aiVoice !== false && (await aiVoiceAvailable()));
   const aiTried = list[0]?.aiTried;
 
   root.innerHTML = `
