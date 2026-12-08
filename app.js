@@ -9,13 +9,15 @@ import * as profile from './screens/profile.js';
 import * as stories from './screens/stories.js';
 import * as play from './screens/play.js';
 import * as voice from './screens/voice.js';
+import * as print from './screens/print.js';
 
 const ROUTES = [
   [/^#?\/?$/, home],
   [/^#\/profile$/, profile],
   [/^#\/stories\/(?<situation>school|doctor)$/, stories],
   [/^#\/play\/(?<situation>school|doctor)\/(?<variant>usual|calm|oops)$/, play],
-  [/^#\/voice\/(?<situation>school|doctor)\/(?<variant>usual|calm|oops)$/, voice]
+  [/^#\/voice\/(?<situation>school|doctor)\/(?<variant>usual|calm|oops)$/, voice],
+  [/^#\/print\/(?<situation>school|doctor)\/(?<variant>usual|calm|oops)$/, print]
 ];
 
 const root = document.getElementById('app');

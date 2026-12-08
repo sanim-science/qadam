@@ -1,11 +1,11 @@
 // Офлайн-кэш оболочки приложения. ИИ-функцию не кэшируем.
-const CACHE = 'qadam-v3';
+const CACHE = 'qadam-v4';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
   'js/app.js', 'js/ai.js', 'js/audio.js', 'js/avatar.js', 'js/db.js', 'js/generator.js', 'js/i18n.js',
   'js/library.js', 'js/player.js', 'js/scenes.js', 'js/people.js', 'js/state.js', 'js/ui.js', 'js/validate.js',
   'js/screens/common.js', 'js/screens/home.js', 'js/screens/profile.js', 'js/screens/stories.js',
-  'js/screens/play.js', 'js/screens/voice.js',
+  'js/screens/play.js', 'js/screens/voice.js', 'js/screens/print.js',
   ...['school_entrance', 'cloakroom', 'classroom', 'corridor', 'toilet', 'canteen', 'home_end',
     'clinic_reception', 'waiting_room', 'doctor_office', 'exam'].map(id => `img/scenes/${id}.webp`),
   ...['mom', 'teacher_f', 'teacher_m', 'doctor_f', 'doctor_m', 'nurse', 'boy_1', 'boy_2', 'boy_3', 'boy_4',
