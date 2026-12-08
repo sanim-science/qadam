@@ -12,7 +12,7 @@ The child watches a story like a video, or plays through it like a game. They ta
 
 - **Scenes** are drawn in SVG. The hero looks like the child, and photos of the real school or clinic can appear inside the scenes.
 - **Voice** is the mother's own recording. If none is recorded, the browser's speech synthesis is used.
-- **AI** (Gemini) rewrites the story text to fit the child's age, speech and difficulties. It only edits the text of steps that already exist; it cannot add new events. Every AI answer goes through a validator, so any promise like "it won't hurt", any shaming, any new placeholder or any length violation means the original text is kept. Without AI the app works fully on its own generator.
+- **AI** (Claude via the Anthropic API; Gemini as a backup option) rewrites the story text to fit the child's age, speech and difficulties. It only edits the text of steps that already exist; it cannot add new events. Every AI answer goes through a validator, so any promise like "it won't hurt", any shaming, any new placeholder or any length violation means the original text is kept. Without AI the app works fully on its own generator.
 - **Privacy:** the profile, photos and recordings stay on the device (IndexedDB). The child's name and photos are never sent to the AI; names are filled in locally.
 
 ## Structure
@@ -30,23 +30,24 @@ js/validate.js       checks stories and AI answers
 js/ai.js             client: sends a template without the name to /api/story
 js/player.js         player: watch/play modes, plan strip, calm mode
 js/screens/*.js      screens
-netlify/edge-functions/story.js   server side: Gemini request (key only in env)
+netlify/edge-functions/story.js   server side: request to Claude (or Gemini); the key lives only in env
 netlify/functions/story.mjs       the same code as a regular function (backup path)
 tests/               node --test
 ```
 
 ## Deploy on Netlify with AI
 
-The Gemini key is stored **only** in Netlify's environment variables. Don't put it in the code, and don't send it in chats.
+The AI key is stored **only** in Netlify's environment variables. Don't put it in the code, and don't send it in chats or screenshots.
 
-1. Get a key at https://aistudio.google.com: click Get API key. The account must be 18+.
+1. Get a key at https://platform.claude.com: API Keys → Create Key. The account needs credits (Billing).
 2. Recommended path, through GitHub:
    - upload the contents of this folder to a new GitHub repository;
    - in Netlify, go to Add new project → Import an existing project → GitHub → pick the repository;
    - the build settings are taken from `netlify.toml`, so leave everything as it is.
 3. Go to Netlify → Project configuration → Environment variables → Add a variable:
-   - `GEMINI_API_KEY` = your key;
-   - optionally, `GEMINI_MODEL` (the default is `gemini-3.8-flash`).
+   - `ANTHROPIC_API_KEY` = your key;
+   - optionally, `ANTHROPIC_MODEL` (the default is `claude-sonnet-5-5`; if it is busy, `claude-haiku-5-5` is used).
+   - If there is only `GEMINI_API_KEY` and no Claude key, the app uses Gemini.
 4. Run Deploys → Trigger deploy, so the variable takes effect.
 5. Check it: open `https://<your-site>.netlify.app/api/story`. It should show `{"ok":true,...}`.
 
@@ -56,6 +57,6 @@ A quicker way is Netlify Drop (dragging the folder in). The app will work, but A
 
 ```
 python3 -m http.server 8000      # the app without AI
-npx netlify dev                  # with AI, if Netlify CLI is installed and GEMINI_API_KEY is set
+npx netlify dev                  # with AI, if Netlify CLI is installed and ANTHROPIC_API_KEY is set
 node --test tests/*.test.mjs     # tests
 ```

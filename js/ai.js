@@ -1,9 +1,9 @@
 // Клиент ИИ: отправляет шаблон истории (без имени ребёнка и без фото) в серверную
-// функцию Netlify, которая обращается к Gemini. Ключ Gemini хранится только на сервере.
+// функцию Netlify, которая обращается к Claude (или Gemini). Ключ хранится только на сервере.
 import { SCENES } from './scenes.js';
 import { mergeRewrite } from './validate.js';
 
-// Сначала Edge Function (/api/story, ждёт до ~40 с), если её нет — обычная функция.
+// Сначала Edge Function (/api/story, отвечает потоком и может ждать модель дольше), если её нет — обычная функция.
 const ENDPOINTS = ['/api/story', '/.netlify/functions/story'];
 let endpoint; // undefined — ещё не проверяли, null — ИИ недоступен
 
@@ -56,7 +56,7 @@ export function slimTemplate(t) {
 }
 
 // Переписать один шаблон. Возвращает { story, applied, errors }: при любой ошибке — исходный шаблон.
-export async function rewriteTemplate(template, feats, { timeoutMs = 38000 } = {}) {
+export async function rewriteTemplate(template, feats, { timeoutMs = 90000 } = {}) {
   if (!(await aiAvailable())) return { story: template, applied: 0, errors: ['ai-off'] };
   try {
     const ctrl = new AbortController();
@@ -70,6 +70,7 @@ export async function rewriteTemplate(template, feats, { timeoutMs = 38000 } = {
     clearTimeout(timer);
     if (!r.ok) return { story: template, applied: 0, errors: [`http ${r.status}`] };
     const j = await r.json();
+    if (!j?.story) return { story: template, applied: 0, errors: [j?.error || 'no-story'] };
     return mergeRewrite(template, j.story);
   } catch (e) {
     return { story: template, applied: 0, errors: [String(e?.name || e)] };
