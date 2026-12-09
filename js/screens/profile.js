@@ -24,6 +24,7 @@ const swatch = (field, value, color, on, label) =>
 export async function render(root, ctx) {
   if (!draft) draft = structuredClone(state.profile || emptyProfile());
   draft.avatar = { ...DEFAULT_AVATAR, ...draft.avatar };
+  if (!HEROES.includes(draft.avatar.preset)) draft.avatar.preset = HEROES[0];
   const photos = Object.fromEntries(await Promise.all(PHOTO_SCENES.map(async id => [id, await getPhoto(id).catch(() => null)])));
   if (!ctx.isCurrent()) return;
   const a = draft.avatar;
@@ -37,23 +38,6 @@ export async function render(root, ctx) {
         <div class="heroes">
           ${HEROES.map((h, i) => `<button type="button" class="hero-pick" data-hero="${h}" aria-pressed="${a.preset === h}" aria-label="${t('av_hero_n', { n: i + 1 })}">
             <svg viewBox="-28 -151 56 70" aria-hidden="true">${personImage(h, KID_H)}</svg></button>`).join('')}
-          <button type="button" class="hero-pick custom" data-hero="" aria-pressed="${!a.preset}">${icon('sparkle', 20)}<span>${t('av_custom')}</span></button>
-        </div>
-        <div class="av-layout ${a.preset ? 'hidden' : ''}" id="av-layout">
-          <div class="av-preview" id="av-preview">${avatarPreview(a, 150)}</div>
-          <div class="av-controls">
-            <p class="label">${t('av_skin')}</p>
-            <div class="swatches">${SKINS.map((c, i) => swatch('skin', i, c, a.skin === i, t('av_skin') + ' ' + (i + 1))).join('')}</div>
-            <p class="label">${t('av_hair')}</p>
-            <div class="chips small">${HAIRS.map(h => `<button type="button" class="chip" data-av="hair" data-value="${h}" aria-pressed="${a.hair === h}">${t('hair_' + h)}</button>`).join('')}</div>
-            <p class="label">${t('av_hair_color')}</p>
-            <div class="swatches">${HAIR_COLORS.map((c, i) => swatch('hairColor', i, c, a.hairColor === i, t('av_hair_color') + ' ' + (i + 1))).join('')}</div>
-            <p class="label">${t('av_top')}</p>
-            <div class="swatches">${CLOTHES.map(c => swatch('top', c, c, a.top === c, t('av_top'))).join('')}</div>
-            <p class="label">${t('av_backpack')}</p>
-            <div class="swatches">${CLOTHES.map(c => swatch('backpack', c, c, a.backpack === c, t('av_backpack'))).join('')}</div>
-            <label class="check"><input type="checkbox" id="glasses" ${a.glasses ? 'checked' : ''}> <span>${t('av_glasses')}</span></label>
-          </div>
         </div>
       </section>
 
@@ -121,7 +105,6 @@ export async function render(root, ctx) {
 
   bindTopbar(root, ctx.rerender);
   const $ = s => root.querySelector(s);
-  const refreshAvatar = () => { $('#av-preview').innerHTML = avatarPreview(draft.avatar, 150); };
   const readText = () => {
     draft.name = $('#name').value.trim();
     draft.age = $('#age').value ? Number($('#age').value) : '';
@@ -130,21 +113,11 @@ export async function render(root, ctx) {
   };
   ['#name', '#age', '#teacher', '#doctor'].forEach(s => $(s).addEventListener('input', readText));
 
-  // Герой
-  root.querySelectorAll('[data-av]').forEach(b => b.addEventListener('click', () => {
-    const field = b.dataset.av;
-    const raw = b.dataset.value;
-    draft.avatar[field] = field === 'skin' || field === 'hairColor' ? Number(raw) : raw;
-    root.querySelectorAll(`[data-av="${field}"]`).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    refreshAvatar();
-  }));
-  $('#glasses').addEventListener('change', e => { draft.avatar.glasses = e.target.checked; refreshAvatar(); });
+  // Герой: только готовые персонажи
   $('#ai-voice').addEventListener('change', e => { draft.aiVoice = e.target.checked; });
   root.querySelectorAll('.hero-pick').forEach(b => b.addEventListener('click', () => {
-    draft.avatar.preset = b.dataset.hero || null;
+    draft.avatar.preset = b.dataset.hero;
     root.querySelectorAll('.hero-pick').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    $('#av-layout').classList.toggle('hidden', !!draft.avatar.preset);
-    refreshAvatar();
   }));
 
   // Чипы
